@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+data/
+portable/
+__pycache__/
+*.pyc
+Thumbs.db
+Desktop.ini
+*.spec

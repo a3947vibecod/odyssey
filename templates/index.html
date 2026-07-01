@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Одиссей</title>
+    <link rel="icon" type="image/webp" href="/static/favicon.webp">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="splash" id="splash">
+        <div class="splash-content">
+            <div class="splash-ring"></div>
+            <img src="/static/favicon.webp" alt="Одиссей" class="splash-logo">
+            <h1 class="splash-title">ОДИССЕЙ</h1>
+            <p class="splash-subtitle" id="splashText">Инициализация системы...</p>
+            <div class="splash-bar"><div class="splash-bar-fill" id="splashBar"></div></div>
+        </div>
+    </div>
+
+    <div class="app hidden" id="app">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="/static/favicon.webp" alt="" class="sidebar-icon">
+                <span class="sidebar-title">ОДИССЕЙ</span>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">НАВИГАЦИЯ</div>
+                <button class="nav-btn active" id="navFiles" onclick="showView('files')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    Файлы
+                </button>
+                <button class="nav-btn" id="navBoard" onclick="showView('board')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+                    Мои мысли
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">ДИСКИ</div>
+                <div id="driveList"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">ПОИСК</div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Найти файлы..." autocomplete="off">
+                    <div class="search-dropdown hidden" id="searchDropdown"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="lang-selector">
+                    <div class="lang-label">ЯЗЫК / LANGUAGE</div>
+                    <div class="lang-buttons" id="langButtons">
+                        <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+                        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+                        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+                        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+                        <button class="lang-btn" data-lang="uk" onclick="setLang('uk')">UA</button>
+                        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">ZH</button>
+                    </div>
+                </div>
+                <div class="sys-toggle">
+                    <input type="checkbox" id="showSystem" onchange="toggleSystem(this.checked)">
+                    <label for="showSystem">Системные</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER: FILE SCANNER -->
+        <main class="scanner" id="scannerArea">
+            <div class="scanner-header">
+                <div class="breadcrumb" id="breadcrumb">
+                    <button class="crumb" onclick="navigateTo('.')">ДИСКИ</button>
+                </div>
+                <div class="scanner-status" id="scannerStatus">
+                    <span class="status-dot"></span>
+                    <span id="statusText">ГОТОВ</span>
+                </div>
+            </div>
+
+            <!-- FILES VIEW -->
+            <div class="scanner-content" id="filesView">
+                <div class="recent-section" id="recentSection">
+                    <div class="section-header">
+                        <span class="section-line"></span>
+                        <span class="section-title">НЕДАВНИЕ</span>
+                        <span class="section-line"></span>
+                    </div>
+                    <div class="recent-grid" id="recentGrid"></div>
+                </div>
+                <div class="file-grid" id="fileGrid"></div>
+            </div>
+
+            <!-- BOARD VIEW -->
+            <div class="scanner-content hidden" id="boardView">
+                <div class="board" id="board">
+                    <div class="board-toolbar">
+                        <h2 class="board-title">МОИ МЫСЛИ</h2>
+                        <button onclick="addNote()" class="btn-note">+ ЗАМЕТКА</button>
+                        <button onclick="clearOldNotes()" class="btn-note btn-note-danger">УДАЛИТЬ СТАРШЕ 24Ч</button>
+                        <button onclick="exportNotes()" class="btn-note">ЭКСПОРТ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCAN PROGRESS -->
+            <div class="scan-progress hidden" id="scanProgress">
+                <div class="scan-bar"><div class="scan-bar-fill" id="scanBarFill"></div></div>
+                <span class="scan-text" id="scanText">Сканирование...</span>
+            </div>
+        </main>
+
+        <!-- RIGHT: PREVIEW PANEL -->
+        <aside class="preview-panel hidden" id="previewPanel">
+            <div class="preview-header">
+                <span class="preview-label">ПРЕДПРОСМОТР</span>
+                <button onclick="closePreview()" class="btn-close">&times;</button>
+            </div>
+            <div class="preview-name" id="previewName"></div>
+            <div class="preview-body" id="previewBody"></div>
+        </aside>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

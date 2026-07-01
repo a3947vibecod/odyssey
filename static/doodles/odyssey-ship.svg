@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .hull { stroke: #333; stroke-width: 2; fill: none; }
+        .wave { stroke: #999; stroke-width: 1.5; fill: none; }
+        .mast { stroke: #555; stroke-width: 2; }
+        .sail { stroke: #666; stroke-width: 1.5; fill: #f5f5f5; }
+        .detail { stroke: #888; stroke-width: 1; }
+        .text { font-family: 'Georgia', serif; font-size: 11px; fill: #999; }
+    </style>
+
+    <!-- Waves -->
+    <path class="wave" d="M0 85 Q50 75 100 85 Q150 95 200 85 Q250 75 300 85 Q350 95 400 85"/>
+    <path class="wave" d="M0 95 Q50 85 100 95 Q150 105 200 95 Q250 85 300 95 Q350 105 400 95" opacity="0.5"/>
+
+    <!-- Ship hull -->
+    <path class="hull" d="M120 80 L140 65 L280 65 L300 80 Z"/>
+    <path class="hull" d="M135 65 L130 55 L290 55 L285 65"/>
+
+    <!-- Mast -->
+    <line class="mast" x1="200" y1="55" x2="200" y2="15"/>
+    <line class="mast" x1="160" y1="55" x2="160" y2="25"/>
+    <line class="mast" x1="240" y1="55" x2="240" y2="25"/>
+
+    <!-- Sails -->
+    <path class="sail" d="M202 18 Q220 30 202 50"/>
+    <path class="sail" d="M198 18 Q180 30 198 50"/>
+    <path class="sail" d="M162 28 Q175 38 162 50"/>
+    <path class="sail" d="M158 28 Q145 38 158 50"/>
+    <path class="sail" d="M242 28 Q255 38 242 50"/>
+    <path class="sail" d="M238 28 Q225 38 238 50"/>
+
+    <!-- Flag -->
+    <line class="detail" x1="200" y1="15" x2="215" y2="12"/>
+    <path class="detail" d="M215 12 L210 8 L215 5" fill="#e53935" opacity="0.6"/>
+
+    <!-- Bowsprit -->
+    <line class="detail" x1="130" y1="55" x2="110" y2="45"/>
+
+    <!-- Birds -->
+    <path class="detail" d="M80 30 Q85 25 90 30" opacity="0.4"/>
+    <path class="detail" d="M310 35 Q315 30 320 35" opacity="0.4"/>
+    <path class="detail" d="M330 25 Q334 21 338 25" opacity="0.3"/>
+
+    <!-- Text -->
+    <text class="text" x="185" y="112">Одиссей</text>
+</svg>

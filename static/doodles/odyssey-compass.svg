@@ -1,0 +1,47 @@
+<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .circle { stroke: #555; stroke-width: 1.5; fill: none; }
+        .needle { stroke: #c62828; stroke-width: 2; fill: none; }
+        .mark { stroke: #888; stroke-width: 1; }
+        .text { font-family: 'Georgia', serif; font-size: 11px; fill: #999; }
+        .label { font-family: sans-serif; font-size: 9px; fill: #666; }
+    </style>
+
+    <!-- Compass body -->
+    <circle class="circle" cx="200" cy="60" r="45"/>
+    <circle class="circle" cx="200" cy="60" r="40" stroke-dasharray="2,4"/>
+
+    <!-- Cardinal directions -->
+    <text class="label" x="197" y="28">С</text>
+    <text class="label" x="197" y="100">Ю</text>
+    <text class="label" x="155" y="64">З</text>
+    <text class="label" x="238" y="64">В</text>
+
+    <!-- Tick marks -->
+    <line class="mark" x1="200" y1="20" x2="200" y2="25"/>
+    <line class="mark" x1="200" y1="95" x2="200" y2="100"/>
+    <line class="mark" x1="155" y1="60" x2="160" y2="60"/>
+    <line class="mark" x1="240" y1="60" x2="245" y2="60"/>
+
+    <!-- Needle north -->
+    <path class="needle" d="M200 25 L203 55 L200 60 L197 55 Z" fill="#c62828" opacity="0.7"/>
+
+    <!-- Needle south -->
+    <path d="M200 95 L203 65 L200 60 L197 65 Z" fill="#888" opacity="0.4"/>
+
+    <!-- Center dot -->
+    <circle cx="200" cy="60" r="3" fill="#555"/>
+
+    <!-- Decorative lines left -->
+    <line class="mark" x1="60" y1="60" x2="140" y2="60" opacity="0.3"/>
+    <line class="mark" x1="70" y1="55" x2="130" y2="55" opacity="0.2"/>
+    <line class="mark" x1="70" y1="65" x2="130" y2="65" opacity="0.2"/>
+
+    <!-- Decorative lines right -->
+    <line class="mark" x1="260" y1="60" x2="340" y2="60" opacity="0.3"/>
+    <line class="mark" x1="270" y1="55" x2="330" y2="55" opacity="0.2"/>
+    <line class="mark" x1="270" y1="65" x2="330" y2="65" opacity="0.2"/>
+
+    <!-- Text -->
+    <text class="text" x="185" y="115">Одиссей</text>
+</svg>
